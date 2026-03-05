@@ -85,8 +85,8 @@ Offer Name,اسم العرض
 Open,مفتوحة
 Opening Amount,مبلغ الافتتاح
 Opening Balance Details,تفاصيل الرصيد الافتتاحي
-POS Awesome Advance Settings,إعدادات نقاط البيع أوسم المتقدمة
-POS Awesome Settings,إعدادات نقاط البيع أوسم
+Hicom POS Advance Settings,إعدادات نقاط البيع أوسم المتقدمة
+Hicom POS Settings,إعدادات نقاط البيع أوسم
 POS Closing Shift,إقفال وردية نقطة البيع
 POS Closing Shift Detail,تفاصيل إقفال وردية نقطة البيع
 POS Closing Shift Taxes,ضرائب إقفال وردية نقطة البيع
@@ -221,7 +221,7 @@ Item Selector Settings,إعدادات محدد الأصناف
 Hide zero rated items,إخفاء الأصناف ذات السعر صفر
 Custom items per page,عدد مخصص من الأصناف لكل صفحة
 Always fetch items from server (ignore local cache),جلب الأصناف دائماً من الخادم (تجاهل التخزين المحلي)
-POS Awesome,نقاط البيع
+Hicom POS,نقاط البيع
 Select S.O, اختر أمر البيع
 Offers,عروض
 Coupons,كوبونات
@@ -231,7 +231,7 @@ Connected to Server,متصل بالخادم
 To Sync,بانتظار المزامنة
 Synced,تمت المزامنة
 POS,نقاط البيع
-Awesome,الرائع
+Hicom POS,الرائع
 No items found,لم يتم العثور على أصناف
 No items in cart,لا توجد أصناف في السلة
 Customers not found,لم يتم العثور على عملاء

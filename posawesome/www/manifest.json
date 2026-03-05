@@ -1,18 +1,29 @@
 {
-  "name": "POS Awesome",
-  "short_name": "POS",
+  "name": "Hicom POS",
+  "short_name": "Hicom POS",
+  "description": "Hicom POS point-of-sale application",
   "start_url": "/app/posapp",
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#0097A7",
   "icons": [
     {
-      "src": "/assets/posawesome/icons/logo-512.png",
+      "src": "/assets/posawesome/icons/icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "/assets/posawesome/icons/logo-144.png",
+      "src": "/assets/posawesome/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/posawesome/icons/icon-180x180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/posawesome/icons/icon-144x144.png",
       "sizes": "144x144",
       "type": "image/png"
     }

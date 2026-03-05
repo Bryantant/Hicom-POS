@@ -5,10 +5,10 @@ from frappe import _
 def get_data():
     return [
         {
-            "label": _("POS Awesome"),
+            "label": _("Hicom POS"),
             "items": [
                 {
-                    "description": "POS Awesome",
+                    "description": "Hicom POS",
                     "name": "posapp",
                     "label": "POSAPP",
                     "type": "page",

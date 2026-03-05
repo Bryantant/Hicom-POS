@@ -54,8 +54,9 @@
     "vue-eslint-parser": "^10.2.0"
   },
   "build": {
-    "appId": "com.posawesome.desktop",
-    "productName": "POS Awesome Desktop",
+    "appId": "com.hicom.pos.desktop",
+    "productName": "Hicom POS Desktop",
+    "icon": "branding/icon-1024.png",
     "asar": true,
     "publish": [],
     "directories": {
@@ -77,20 +78,22 @@
       "target": [
         "nsis"
       ],
-      "artifactName": "POSAwesome-Setup-${version}.${ext}"
+      "icon": "branding/favicon.ico",
+      "artifactName": "HicomPOS-Setup-${version}.${ext}"
     },
     "linux": {
       "target": [
         "AppImage"
       ],
-      "artifactName": "POSAwesome-${version}.${ext}",
+      "icon": "branding/icon-1024.png",
+      "artifactName": "HicomPOS-${version}.${ext}",
       "category": "Office"
     },
     "protocols": [
       {
-        "name": "POS Awesome Links",
+        "name": "Hicom POS Links",
         "schemes": [
-          "posawesome"
+          "hicompos"
         ]
       }
     ]

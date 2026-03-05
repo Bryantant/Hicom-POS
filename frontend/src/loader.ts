@@ -28,7 +28,7 @@ function normalizePosAppPath(): boolean {
 if (typeof window !== "undefined" && !normalizePosAppPath()) {
 	window.__posawesomeBundlePromise = import(/* @vite-ignore */ bundlePath).catch(
 		(error) => {
-			console.error("POS Awesome bundle failed to load", error);
+			console.error("Hicom POS bundle failed to load", error);
 			throw error;
 		},
 	);

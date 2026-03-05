@@ -150,7 +150,7 @@ function loadServer(serverUrl) {
 function buildAppMenu() {
 	const template = [
 		{
-			label: "POS Awesome",
+			label: "Hicom POS",
 			submenu: [
 				{
 					label: "Change server",
@@ -204,7 +204,7 @@ app.on("window-all-closed", () => {
 
 app.whenReady().then(async () => {
 	await ensureStoreReady();
-	app.setAppUserModelId("com.posawesome.desktop");
+	app.setAppUserModelId("com.hicom.pos.desktop");
 	createWindow();
 
 	app.on("activate", () => {

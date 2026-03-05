@@ -2,10 +2,44 @@
 frappe.pages["posapp"].on_page_load = async function (wrapper) {
 	var page = frappe.ui.make_app_page({
 		parent: wrapper,
-		title: "POS Awesome",
+		title: "Hicom POS",
 		single_column: true,
 	});
 	const pageRef = (wrapper && wrapper.page) || page;
+	const setBrandMetadata = () => {
+		document.title = "Hicom POS";
+
+		const ensureLink = (rel, href, sizes = null) => {
+			let link = document.querySelector(`link[rel='${rel}']`);
+			if (!link) {
+				link = document.createElement("link");
+				link.setAttribute("rel", rel);
+				document.head.appendChild(link);
+			}
+			if (sizes) {
+				link.setAttribute("sizes", sizes);
+			}
+			link.setAttribute("href", href);
+		};
+
+		const ensureMeta = (key, content, isProperty = false) => {
+			const selector = isProperty ? `meta[property='${key}']` : `meta[name='${key}']`;
+			let tag = document.querySelector(selector);
+			if (!tag) {
+				tag = document.createElement("meta");
+				tag.setAttribute(isProperty ? "property" : "name", key);
+				document.head.appendChild(tag);
+			}
+			tag.setAttribute("content", content);
+		};
+
+		ensureLink("icon", "/assets/posawesome/icons/icon-32x32.png", "32x32");
+		ensureLink("apple-touch-icon", "/assets/posawesome/icons/icon-180x180.png", "180x180");
+		ensureMeta("description", "Hicom POS point-of-sale application");
+		ensureMeta("og:title", "Hicom POS", true);
+		ensureMeta("og:description", "Hicom POS point-of-sale application", true);
+	};
+	setBrandMetadata();
 	const BOOT_RETRY_KEY = "posa_boot_retry_once";
 	const BOOT_CACHE_RECOVERY_KEY = "posa_boot_cache_recovery_once";
 	const detectBootFailureCode = (error) => {
@@ -167,7 +201,7 @@ frappe.pages["posapp"].on_page_load = async function (wrapper) {
 		clearBootstrapState();
 
 		frappe.msgprint({
-			title: "POS Awesome",
+			title: "Hicom POS",
 			indicator: "red",
 			message:
 				`POS app failed to start (${failureCode}). Automatic cache recovery was attempted. If the problem persists, reload /app/posapp or use the in-app cache clear shortcut.`,

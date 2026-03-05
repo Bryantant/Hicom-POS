@@ -83,9 +83,9 @@ DocType: POS Offer Detail,Offer Name,Nome da Oferta
 DocType: POS Opening Shift,Open,Aberto
 DocType: POS Closing Shift Detail,Opening Amount,Valor de Abertura
 DocType: POS Opening Shift,Opening Balance Details,Detalhes de Balanço de Abertura
-,POS Awesome,POS Awesome
-Custom Field - label: POS Profile-posa_pos_awesome_advance_settings,POS Awesome Advance Settings,Configurações Avançadas do POS Awesome
-Custom Field - label: POS Profile-posa_pos_awesome_settings,POS Awesome Settings,Configurações POS Awesome
+,Hicom POS,Hicom POS
+Custom Field - label: POS Profile-posa_pos_awesome_advance_settings,Hicom POS Advance Settings,Configurações Avançadas do Hicom POS
+Custom Field - label: POS Profile-posa_pos_awesome_settings,Hicom POS Settings,Configurações Hicom POS
 DocType: POS Closing Shift,POS Closing Shift,POS Fecho de Turno
 DocType: POS Closing Shift Detail,POS Closing Shift Detail,POS Detalhes de Fecho de Turno
 DocType: POS Closing Shift Taxes,POS Closing Shift Taxes,POS Impostos de Fecho de Turno

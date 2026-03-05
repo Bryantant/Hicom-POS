@@ -1,22 +1,26 @@
 import frappe
 
-WORKSPACE_NAME = "POS Awesome"
+WORKSPACE_CANDIDATES = ("Hicom POS", "POS Awesome")
 
 
 def execute():
-    print(f"--- Starting patch to reset the {WORKSPACE_NAME} workspace. ---")
+    print("--- Starting patch to reset POS Awesome / Hicom POS workspace. ---")
 
-    # If the workspace exists, delete it. Frappe's migration will recreate it from the JSON file.
-    if frappe.db.exists("Workspace", WORKSPACE_NAME):
+    # If workspace variants exist, delete them. Migration will recreate from the JSON file.
+    deleted_any = False
+    for workspace_name in WORKSPACE_CANDIDATES:
+        if not frappe.db.exists("Workspace", workspace_name):
+            continue
         try:
-            frappe.delete_doc("Workspace", WORKSPACE_NAME, force=1, ignore_permissions=True)
+            frappe.delete_doc("Workspace", workspace_name, force=1, ignore_permissions=True)
             frappe.db.commit()
-            print(f"Successfully deleted workspace '{WORKSPACE_NAME}' to allow for a clean recreation.")
+            print(f"Successfully deleted workspace '{workspace_name}' to allow for a clean recreation.")
+            deleted_any = True
         except Exception as e:
-            print(f"Failed to delete workspace '{WORKSPACE_NAME}': {e}")
-    else:
-        print(f"Workspace '{WORKSPACE_NAME}' not found, no deletion necessary.")
+            print(f"Failed to delete workspace '{workspace_name}': {e}")
+    if not deleted_any:
+        print("Workspace variants not found, no deletion necessary.")
 
     # Clear the cache to ensure the recreated workspace is displayed correctly.
     frappe.clear_cache()
-    print(f"--- Finished patch to reset the {WORKSPACE_NAME} workspace. ---")
+    print("--- Finished patch to reset POS Awesome / Hicom POS workspace. ---")

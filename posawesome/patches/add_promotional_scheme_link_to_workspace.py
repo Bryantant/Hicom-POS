@@ -1,5 +1,14 @@
 import frappe
 
+WORKSPACE_CANDIDATES = ("Hicom POS", "POS Awesome")
+
+
+def _get_workspace():
+    for workspace_name in WORKSPACE_CANDIDATES:
+        if frappe.db.exists("Workspace", workspace_name):
+            return frappe.get_doc("Workspace", workspace_name)
+    return None
+
 
 def execute():
     if not frappe.db.table_exists("Workspace"):
@@ -8,10 +17,9 @@ def execute():
     if not frappe.db.table_exists("Promotional Scheme"):
         return
 
-    if not frappe.db.exists("Workspace", "POS Awesome"):
+    workspace = _get_workspace()
+    if not workspace:
         return
-
-    workspace = frappe.get_doc("Workspace", "POS Awesome")
 
     if any(link.link_to == "Promotional Scheme" for link in workspace.links or []):
         return

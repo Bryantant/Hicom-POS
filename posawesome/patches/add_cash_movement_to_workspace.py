@@ -3,9 +3,16 @@ import json
 import frappe
 
 
-WORKSPACE_NAME = "POS Awesome"
+WORKSPACE_CANDIDATES = ("Hicom POS", "POS Awesome")
 CARD_LABEL = "Cash Movement"
 LINK_TO = "POS Cash Movement"
+
+
+def _get_workspace():
+    for workspace_name in WORKSPACE_CANDIDATES:
+        if frappe.db.exists("Workspace", workspace_name):
+            return frappe.get_doc("Workspace", workspace_name)
+    return None
 
 
 def _recompute_card_break_counts(links):
@@ -111,10 +118,9 @@ def execute():
     if not frappe.db.table_exists("DocType"):
         return
 
-    if not frappe.db.exists("Workspace", WORKSPACE_NAME):
+    workspace = _get_workspace()
+    if not workspace:
         return
-
-    workspace = frappe.get_doc("Workspace", WORKSPACE_NAME)
     has_cash_movement_doctype = frappe.db.exists("DocType", LINK_TO)
     if not has_cash_movement_doctype:
         removed_links = _remove_cash_movement_links(workspace)

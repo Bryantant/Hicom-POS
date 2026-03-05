@@ -6,7 +6,7 @@ from frappe import _
 def get_data():
     return [
         {
-            "module_name": "POS Awesome",
+            "module_name": "Hicom POS",
             "category": "Modules",
             "color": "grey",
             "icon": "octicon octicon-file-directory",

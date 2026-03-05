@@ -213,43 +213,7 @@
 						</div>
 					</v-list-item>
 
-					<v-list-item
-						@click="checkForUpdates"
-						:disabled="manualOffline || !networkOnline || !serverOnline"
-						class="menu-item-compact info-action"
-					>
-						<template v-slot:prepend>
-							<div class="menu-icon-wrapper-compact info-icon">
-								<v-icon color="white" size="16">mdi-update</v-icon>
-							</div>
-						</template>
-						<div class="menu-content-compact">
-							<v-list-item-title class="menu-item-title-compact">{{
-								__("Check for Updates")
-							}}</v-list-item-title>
-							<v-list-item-subtitle class="menu-item-subtitle-compact">{{
-								__("Check for new commits")
-							}}</v-list-item-subtitle>
-						</div>
-					</v-list-item>
-
 					<v-divider class="menu-section-divider-compact"></v-divider>
-
-					<v-list-item @click="$emit('show-about')" class="menu-item-compact neutral-action">
-						<template v-slot:prepend>
-							<div class="menu-icon-wrapper-compact neutral-icon">
-								<v-icon color="white" size="16">mdi-information-outline</v-icon>
-							</div>
-						</template>
-						<div class="menu-content-compact">
-							<v-list-item-title class="menu-item-title-compact">{{
-								__("About")
-							}}</v-list-item-title>
-							<v-list-item-subtitle class="menu-item-subtitle-compact">{{
-								__("App information")
-							}}</v-list-item-subtitle>
-						</div>
-					</v-list-item>
 
 					<!-- Language selection menu item -->
 					<v-list-item @click="showLanguageDialog = true" class="menu-item-compact primary-action">

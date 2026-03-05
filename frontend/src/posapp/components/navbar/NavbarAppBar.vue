@@ -214,7 +214,7 @@
 
 <script>
 import { useRtl } from "../../composables/core/useRtl";
-import posLogo from "../pos/pos.png";
+import hicomLogo from "../pos/hicom-logo.png";
 import NavbarInfoGadgets from "./NavbarInfoGadgets.vue";
 
 export default {
@@ -228,7 +228,7 @@ export default {
 			isRtl,
 			rtlStyles,
 			rtlClasses,
-			posLogo,
+			posLogo: hicomLogo,
 		};
 	},
 	data() {
